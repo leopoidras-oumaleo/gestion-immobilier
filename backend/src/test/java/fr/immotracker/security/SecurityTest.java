@@ -49,6 +49,13 @@ class SecurityTest {
     }
 
     @Test
+    void loginWithoutExistingSessionSucceeds() throws Exception {
+        mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"username\":\"leo\",\"password\":\"s3cret\"}"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void badPasswordIs401() throws Exception {
         mvc.perform(post("/api/auth/login").with(csrf()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"username\":\"leo\",\"password\":\"wrong\"}"))

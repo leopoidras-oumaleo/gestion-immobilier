@@ -39,7 +39,7 @@ public class AuthController {
             var context = SecurityContextHolder.createEmptyContext();
             context.setAuthentication(auth);
             SecurityContextHolder.setContext(context);
-            req.changeSessionId(); // contre la fixation de session
+            if (req.getSession(false) != null) req.changeSessionId(); // contre la fixation de session
             contextRepository.saveContext(context, req, res);
             return Map.of("username", auth.getName());
         } catch (AuthenticationException e) {
