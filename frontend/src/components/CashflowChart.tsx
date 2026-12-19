@@ -39,7 +39,7 @@ export function CashflowChart({ points, height = 240 }: { points: CashflowPoint[
           <YAxis hide domain={['dataMin', 'dataMax']} />
           <ReferenceLine y={0} stroke="var(--color-line)" strokeDasharray="3 4" />
           <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'var(--color-muted)', strokeWidth: 1 }} />
-          <Area type="stepAfter" dataKey="value" stroke={color} strokeWidth={2} fill={`url(#${gradientId})`}
+          <Area type="stepAfter" dataKey="value" baseValue="dataMin" stroke={color} strokeWidth={2} fill={`url(#${gradientId})`}
                 isAnimationActive animationDuration={500} activeDot={{ r: 4, stroke: 'var(--color-card)', strokeWidth: 2 }} />
         </AreaChart>
       </ResponsiveContainer>

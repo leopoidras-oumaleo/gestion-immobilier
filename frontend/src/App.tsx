@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { PropertiesPage } from './pages/PropertiesPage'
 import { PropertyFormPage } from './pages/PropertyFormPage'
+import { PropertyDetailPage } from './pages/PropertyDetailPage'
 
 function RequireAuth() {
   const me = useQuery({ queryKey: ['me'], queryFn: () => api.get<{ username: string }>('/api/auth/me'), retry: false })
@@ -24,6 +25,7 @@ export default function App() {
             <Route index element={<DashboardPage />} />
             <Route path="biens" element={<PropertiesPage />} />
             <Route path="biens/nouveau" element={<PropertyFormPage />} />
+            <Route path="biens/:id" element={<PropertyDetailPage />} />
             <Route path="biens/:id/modifier" element={<PropertyFormPage />} />
           </Route>
         </Route>
