@@ -1,6 +1,6 @@
 # Refonte ImmoTracker — Design
 
-Date : 19/12/2026 · Statut : en attente de validation (décisions : front A, loyers saisis à la main, revente en v2)
+Date : 19/12/2026 · Statut : validé le 19/12/2026 (décisions : front A, loyers saisis à la main, revente en v2)
 
 ## 1. Intention
 
