@@ -1,0 +1,5 @@
+package fr.immotracker.transaction;
+
+public enum Category {
+    LOYER, CHARGES_COPRO, FRAIS_AGENCE, TRAVAUX, TAXE_FONCIERE, ASSURANCE_PNO, FRAIS_GESTION, AUTRE_ENTREE, AUTRE_SORTIE
+}
