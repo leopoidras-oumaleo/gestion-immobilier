@@ -65,10 +65,10 @@ export type CashflowPoint = { date: string; value: number }
 export type CashflowSummary = {
   total: number
   initialOutlay: number
-  percent: number
+  percent: number | null
   series: CashflowPoint[]
 }
 
 export type Dashboard = CashflowSummary & {
-  properties: { id: number; name: string; city: string; total: number; percent: number }[]
+  properties: { id: number; name: string; city: string; total: number; percent: number | null }[]
 }

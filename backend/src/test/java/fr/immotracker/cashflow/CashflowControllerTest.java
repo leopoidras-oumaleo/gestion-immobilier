@@ -25,7 +25,7 @@ class CashflowControllerTest extends ApiTest {
         mvc.perform(get("/api/dashboard"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.total").value(0))
-                .andExpect(jsonPath("$.percent").value(0.0))
+                .andExpect(jsonPath("$.percent").doesNotExist())
                 .andExpect(jsonPath("$.series", hasSize(0)))
                 .andExpect(jsonPath("$.properties", hasSize(0)));
     }

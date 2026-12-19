@@ -11,7 +11,9 @@ export function formatSigned(cents: number): string {
   return (cents > 0 ? '+' : '−') + formatEuros(Math.abs(cents))
 }
 
-export function formatPercent(value: number): string {
+/** null (rien n'a été avancé, ex. prêt à 110 %) → "—". */
+export function formatPercent(value: number | null): string {
+  if (value == null) return '—'
   const s = Math.abs(value).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   return (value > 0 ? '+' : value < 0 ? '−' : '') + s + ' %'
 }
