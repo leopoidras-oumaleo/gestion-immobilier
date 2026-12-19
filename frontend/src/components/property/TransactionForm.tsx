@@ -4,6 +4,7 @@ import type { Category, Direction, Transaction } from '../../lib/types'
 import { centsToInput, monthToDate, parseEuros } from '../../lib/format'
 import { CATEGORIES, CATEGORY_LABELS, defaultDirection } from '../../lib/categories'
 import { todayIso } from '../../lib/today'
+import { labelOrDefault } from '../../lib/transactions'
 import { Button } from '../ui/Button'
 import { Field, SelectField } from '../ui/Field'
 
@@ -23,7 +24,7 @@ export function TransactionForm({ propertyId, initial, onSaved }: {
     const cents = parseEuros(amount)
     if (cents === null || cents <= 0) return setErrors({ amount: 'Le montant doit être positif' })
     if (!month) return setErrors({ date: 'Le mois est obligatoire' })
-    const body = { date: monthToDate(month), amount: cents, direction, category, label: label.trim() || null, note: note.trim() || null }
+    const body = { date: monthToDate(month), amount: cents, direction, category, label: labelOrDefault(label, category, month), note: note.trim() || null }
     try {
       if (initial?.id) await api.put(`/api/transactions/${initial.id}`, body)
       else await api.post(`/api/properties/${propertyId}/transactions`, body)
@@ -48,7 +49,7 @@ export function TransactionForm({ propertyId, initial, onSaved }: {
       </SelectField>
       <Field label="Montant (€)" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} error={errors.amount} autoFocus />
       <Field label="Mois" type="month" value={month} onChange={(e) => setMonth(e.target.value)} error={errors.date} />
-      <Field label="Libellé" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Loyer" />
+      <Field label="Libellé" value={label} onChange={(e) => setLabel(e.target.value)} placeholder={labelOrDefault('', category, month)} />
       <Field label="Note" value={note} onChange={(e) => setNote(e.target.value)} />
       {errors.form && <p role="alert" className="text-sm text-loss">{errors.form}</p>}
       <Button type="submit" className="mt-2">Enregistrer</Button>

@@ -1,4 +1,5 @@
-import type { Transaction } from './types'
+import type { Category, Transaction } from './types'
+import { CATEGORY_LABELS } from './categories'
 
 export type TxSort = 'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc'
 
@@ -11,4 +12,9 @@ export function sortTransactions(list: Transaction[], sort: TxSort): Transaction
     ? (a: Transaction, b: Transaction) => a.date.localeCompare(b.date)
     : (a: Transaction, b: Transaction) => signed(a) - signed(b)
   return [...list].sort((a, b) => dir * key(a, b))
+}
+
+/** Libellé saisi, ou à défaut "Catégorie AAAA-MM" (ex. "Loyer 2026-05"). */
+export function labelOrDefault(label: string, category: Category, month: string): string {
+  return label.trim() || `${CATEGORY_LABELS[category]} ${month}`
 }

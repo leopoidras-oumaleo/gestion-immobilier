@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { sortTransactions } from './transactions'
+import { labelOrDefault, sortTransactions } from './transactions'
 import type { Transaction } from './types'
 
 const tx = (id: number, date: string, amount: number, direction: 'ENTREE' | 'SORTIE'): Transaction =>
@@ -29,5 +29,14 @@ describe('sortTransactions', () => {
   it('ne modifie pas la liste reçue', () => {
     sortTransactions(list, 'date-asc')
     expect(ids(list)).toEqual([1, 2, 3])
+  })
+})
+
+describe('labelOrDefault', () => {
+  it('sans libellé : catégorie + mois', () => {
+    expect(labelOrDefault('  ', 'LOYER', '2026-05')).toBe('Loyer 2026-05')
+  })
+  it('garde le libellé saisi', () => {
+    expect(labelOrDefault(' Loyer de mai ', 'LOYER', '2026-05')).toBe('Loyer de mai')
   })
 })
