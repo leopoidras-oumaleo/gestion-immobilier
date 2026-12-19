@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="001-schema" author="immotracker">
+        <createTable tableName="property">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true"/></column>
+            <column name="name" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="postal_code" type="VARCHAR(10)"/>
+            <column name="city" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="surface_m2" type="NUMERIC(7,2)"/>
+            <column name="type" type="VARCHAR(50)"/>
+            <column name="construction_year" type="INT"/>
+            <column name="purchase_date" type="DATE"><constraints nullable="false"/></column>
+            <column name="purchase_price" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="notary_fees" type="BIGINT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="agency_fees" type="BIGINT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="file_fees" type="BIGINT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="guarantee_fees" type="BIGINT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+            <column name="annual_property_tax" type="BIGINT"/>
+            <column name="notes" type="TEXT"/>
+        </createTable>
+        <createTable tableName="loan">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true"/></column>
+            <column name="property_id" type="BIGINT"><constraints nullable="false" unique="true"
+                    foreignKeyName="fk_loan_property" references="property(id)" deleteCascade="true"/></column>
+            <column name="bank" type="VARCHAR(255)"/>
+            <column name="principal" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="annual_rate" type="NUMERIC(6,3)"><constraints nullable="false"/></column>
+            <column name="duration_months" type="INT"><constraints nullable="false"/></column>
+            <column name="first_payment_date" type="DATE"><constraints nullable="false"/></column>
+            <column name="monthly_insurance" type="BIGINT" defaultValueNumeric="0"><constraints nullable="false"/></column>
+        </createTable>
+        <createTable tableName="transaction">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true"/></column>
+            <column name="property_id" type="BIGINT"><constraints nullable="false"
+                    foreignKeyName="fk_transaction_property" references="property(id)" deleteCascade="true"/></column>
+            <column name="date" type="DATE"><constraints nullable="false"/></column>
+            <column name="amount" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="direction" type="VARCHAR(10)"><constraints nullable="false"/></column>
+            <column name="category" type="VARCHAR(30)"><constraints nullable="false"/></column>
+            <column name="label" type="VARCHAR(255)"/>
+            <column name="note" type="TEXT"/>
+        </createTable>
+        <sql>ALTER TABLE transaction ADD CONSTRAINT ck_transaction_amount CHECK (amount &gt; 0)</sql>
+        <createTable tableName="equipment">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true"/></column>
+            <column name="property_id" type="BIGINT"><constraints nullable="false"
+                    foreignKeyName="fk_equipment_property" references="property(id)" deleteCascade="true"/></column>
+            <column name="name" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="replaced_on" type="DATE"><constraints nullable="false"/></column>
+            <column name="cost" type="BIGINT"/>
+            <column name="brand_model" type="VARCHAR(255)"/>
+            <column name="warranty_months" type="INT"/>
+            <column name="note" type="TEXT"/>
+        </createTable>
+        <createIndex tableName="transaction" indexName="ix_transaction_property"><column name="property_id"/></createIndex>
+        <createIndex tableName="equipment" indexName="ix_equipment_property"><column name="property_id"/></createIndex>
+    </changeSet>
+</databaseChangeLog>
