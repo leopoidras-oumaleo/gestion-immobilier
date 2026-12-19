@@ -106,7 +106,6 @@ L'utilisateur a choisi **A**.
 - Un seul utilisateur. Protection par un login simple (identifiant + mot de passe configurés côté serveur, Spring Security, session). Pas d'inscription.
 - Pas de reprise des données de l'ancienne app : base neuve.
 - Lancement local via `docker compose` (PostgreSQL + back + front). Hébergement en ligne hors périmètre v1.
-- Bouton « Dupliquer » sur une transaction (reprend catégorie, montant, libellé, date +1 mois, modifiable) pour accélérer la saisie mensuelle des loyers.
 - Montants stockés en centimes (entiers) pour éviter les erreurs d'arrondi.
 - Suppression d'un bien = supprime ses transactions, prêt et équipements (avec confirmation).
 
