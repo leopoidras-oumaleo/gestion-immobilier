@@ -5,7 +5,7 @@ import { Home, Plus } from 'lucide-react'
 import { api } from '../lib/api'
 import type { Dashboard } from '../lib/types'
 import { slicePeriod, type Period } from '../lib/period'
-import { formatPercent, formatSigned } from '../lib/format'
+import { formatSigned } from '../lib/format'
 import { todayIso } from '../lib/today'
 import { cn } from '../lib/cn'
 import { Card } from '../components/ui/Card'
@@ -41,7 +41,7 @@ export function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       <section className="pt-4">
-        <Headline label="Cash-flow cumulé" total={data.total} percent={data.percent} delta={delta} periodLabel={PERIOD_LABELS[period]} />
+        <Headline label="Cash-flow cumulé" total={data.total} delta={delta} periodLabel={PERIOD_LABELS[period]} />
         <div className="mt-6 -mx-2"><CashflowChart points={points} height={260} /></div>
         <div className="mt-3"><PeriodSelector value={period} onChange={setPeriod} /></div>
       </section>
@@ -56,10 +56,7 @@ export function DashboardPage() {
                 <span className="block font-medium truncate">{p.name}</span>
                 <span className="block text-sm text-muted">{p.city}</span>
               </span>
-              <span className="text-right tabular-nums">
-                <span className={cn('block font-semibold', p.total >= 0 ? 'text-gain' : 'text-loss')}>{formatSigned(p.total)}</span>
-                <span className="block text-xs text-muted">{formatPercent(p.percent)}</span>
-              </span>
+              <span className={cn('font-semibold tabular-nums', p.total >= 0 ? 'text-gain' : 'text-loss')}>{formatSigned(p.total)}</span>
             </Link>
           ))}
         </Card>

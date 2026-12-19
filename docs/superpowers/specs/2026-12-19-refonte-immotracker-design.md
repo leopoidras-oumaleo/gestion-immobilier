@@ -81,21 +81,18 @@ L'utilisateur a choisi **A**.
 
 ## 6. Règles de calcul (le cœur)
 
-**Cash-flow cumulé d'un bien à la date D** =
-  somme des transactions « entrée » jusqu'à D
-  − somme des transactions « sortie » jusqu'à D
-  − apport et frais d'achat (comptés à la date d'achat)
-  − mensualités de prêt échues jusqu'à D (capital + intérêts + assurance).
+> Révisé le 19/12/2026 après le premier test de l'utilisateur.
 
-- Les **mensualités de prêt sont calculées automatiquement** à partir des paramètres du prêt (prêt amortissable à mensualités constantes, formule classique), jamais saisies à la main.
-- **Sortie initiale** (à la date d'achat) = prix d'achat + frais d'achat − montant emprunté. L'apport n'est donc pas saisi : il est calculé et affiché. Sans prêt, c'est prix + frais.
-- La **taxe foncière annuelle** des Infos est purement informative : elle n'entre pas dans le calcul (on la saisit en transaction « Taxe foncière » quand on la paie), pour éviter le double comptage.
+**Le calcul ne dépend que des transactions.** Les infos du bien (prix, frais, prêt, taxe foncière) sont là pour mémoire et n'influencent jamais le résultat. Un bien qu'on vient de créer est donc à 0 € tant qu'aucune transaction n'est saisie.
+
+**Cash-flow cumulé d'un bien à la date D** = somme des transactions « entrée » jusqu'à D − somme des transactions « sortie » jusqu'à D.
+
+- Les transactions datées après aujourd'hui ne comptent pas encore.
 - Global = somme des biens.
-- Le graphe a un point par jour (courbe en escalier, la valeur ne change qu'aux dates de mouvements), du premier achat à aujourd'hui.
-- Sélecteur de période (1M, 6M, 1A, 5A, Tout) : zoome le graphe ; le gros chiffre reste le cumul total à aujourd'hui, et en dessous s'affiche la variation sur la période choisie (comme Trade Republic).
-- Le pourcentage affiché = cash-flow cumulé / sortie initiale.
-
-> Note (appel du designer) : ce calcul mesure l'argent réellement sorti/rentré de ta poche. Il **n'inclut pas** la valeur de revente du bien ni le capital remboursé comme « gain ». Un bien financé à crédit apparaîtra donc souvent en négatif au début. Une v2 pourrait ajouter une « valeur estimée » pour afficher aussi le patrimoine net.
+- Le graphe a un point à chaque date de transaction (courbe en escalier) jusqu'à aujourd'hui.
+- Sélecteur de période (1M, 6M, 1A, 5A, Tout) : zoome le graphe ; le gros chiffre reste le cumul total, et en dessous s'affiche la variation sur la période.
+- Pas de pourcentage (il dépendrait des infos du bien).
+- Catégories proposées à la saisie : Loyer, Acompte, Taxe foncière, Travaux, Frais d'agence, Mensualité bancaire. Les mensualités de prêt se saisissent donc en transaction (bouton « Dupliquer » pour le mois suivant).
 
 ## 7. Ce qui est décidé sur le « comment »
 

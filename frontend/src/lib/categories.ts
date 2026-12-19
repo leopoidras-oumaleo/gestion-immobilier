@@ -2,6 +2,8 @@ import type { Category, Direction } from './types'
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   LOYER: 'Loyer',
+  ACOMPTE: 'Acompte',
+  MENSUALITE_BANCAIRE: 'Mensualité bancaire',
   CHARGES_COPRO: 'Charges de copropriété',
   FRAIS_AGENCE: "Frais d'agence",
   TRAVAUX: 'Travaux',
@@ -12,6 +14,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   AUTRE_SORTIE: 'Autre (sortie)',
 }
 
-export const CATEGORIES = Object.keys(CATEGORY_LABELS) as Category[]
+/** Catégories proposées à la saisie, dans cet ordre (les autres ne servent qu'à afficher d'anciennes données). */
+export const CATEGORIES: Category[] = ['LOYER', 'ACOMPTE', 'TAXE_FONCIERE', 'TRAVAUX', 'FRAIS_AGENCE', 'MENSUALITE_BANCAIRE']
 
 export const defaultDirection = (c: Category): Direction => (c === 'LOYER' || c === 'AUTRE_ENTREE' ? 'ENTREE' : 'SORTIE')

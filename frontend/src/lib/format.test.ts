@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatEuros, formatSigned, parseEuros, centsToInput, formatPercent } from './format'
+import { formatEuros, formatSigned, parseEuros, centsToInput } from './format'
 
 const plain = (s: string) => s.replace(/\s/g, ' ')
 
@@ -53,11 +53,3 @@ describe('centsToInput', () => {
   })
 })
 
-describe('formatPercent', () => {
-  it('signe et une décimale', () => {
-    expect(plain(formatPercent(-83.14))).toBe('−83,1 %')
-  })
-  it('tiret quand le pourcentage n\'a pas de sens (prêt à 110 %)', () => {
-    expect(formatPercent(null)).toBe('—')
-  })
-})

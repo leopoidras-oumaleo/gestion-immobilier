@@ -44,13 +44,9 @@ cd frontend && npm test        # formats et périodes du graphe
 
 ## Règles de calcul
 
-- **Sortie initiale** à la date d'achat = prix + frais d'achat − montant emprunté (= l'apport).
-- Chaque **mensualité** (calculée depuis le taux, la durée et la 1re échéance) + l'assurance est déduite à sa date.
-- Chaque **transaction** est ajoutée (entrée) ou déduite (sortie) à sa date ; celles dans le futur ne comptent pas encore.
-- La taxe foncière annuelle de la fiche est indicative : saisissez-la en transaction quand vous la payez.
-- Pourcentage affiché = cash-flow cumulé / sortie initiale.
-
-Un bien acheté à crédit est donc souvent en négatif au début : c'est normal.
+- Le cash-flow cumulé ne dépend **que des transactions** : entrées − sorties, à leur date. Les transactions futures ne comptent pas encore.
+- Les infos du bien (prix, frais, prêt, taxe foncière) sont là pour mémoire : un bien qu'on vient de créer est à 0 €.
+- Catégories de transaction : Loyer, Acompte, Taxe foncière, Travaux, Frais d'agence, Mensualité bancaire.
 
 ## Conception
 

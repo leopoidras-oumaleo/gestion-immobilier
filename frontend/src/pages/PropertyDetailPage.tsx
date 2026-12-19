@@ -37,7 +37,7 @@ export function PropertyDetailPage() {
       <section>
         <h1 className="text-2xl font-semibold tracking-tight">{p.name}</h1>
         <p className="text-muted text-sm mb-5">{p.city}</p>
-        <Headline label="Cash-flow cumulé" total={cashflow.data.total} percent={cashflow.data.percent} delta={delta} periodLabel={PERIOD_LABELS[period]} />
+        <Headline label="Cash-flow cumulé" total={cashflow.data.total} delta={delta} periodLabel={PERIOD_LABELS[period]} />
         <div className="mt-6 -mx-2"><CashflowChart points={points} height={220} /></div>
         <div className="mt-3"><PeriodSelector value={period} onChange={setPeriod} /></div>
       </section>

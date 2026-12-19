@@ -21,7 +21,7 @@ function ChartTooltip({ active, payload }: { active?: boolean; payload?: { paylo
 export function CashflowChart({ points, height = 240 }: { points: CashflowPoint[]; height?: number }) {
   const gradientId = useId()
   if (points.length === 0) {
-    return <div style={{ height }} className="grid place-items-center text-sm text-muted">Pas encore de données</div>
+    return <div style={{ height }} className="grid place-items-center text-sm text-muted">Ajoutez une transaction pour voir la courbe</div>
   }
   const color = points[points.length - 1].value >= 0 ? GAIN : LOSS
   const data = points.map((p) => ({ ...p, t: new Date(p.date + 'T00:00:00Z').getTime() }))
@@ -36,7 +36,8 @@ export function CashflowChart({ points, height = 240 }: { points: CashflowPoint[
             </linearGradient>
           </defs>
           <XAxis dataKey="t" type="number" scale="time" domain={['dataMin', 'dataMax']} hide />
-          <YAxis hide domain={['dataMin', 'dataMax']} />
+          {/* 1 centime de marge : une courbe plate (un seul montant) reste visible */}
+          <YAxis hide domain={[(min: number) => min - 1, (max: number) => max + 1]} />
           <ReferenceLine y={0} stroke="var(--color-line)" strokeDasharray="3 4" />
           <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'var(--color-muted)', strokeWidth: 1 }} />
           <Area type="stepAfter" dataKey="value" baseValue="dataMin" stroke={color} strokeWidth={2} fill={`url(#${gradientId})`}

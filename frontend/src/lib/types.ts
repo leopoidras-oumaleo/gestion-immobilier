@@ -32,7 +32,7 @@ export type Property = {
 }
 
 export type Category =
-  | 'LOYER' | 'CHARGES_COPRO' | 'FRAIS_AGENCE' | 'TRAVAUX' | 'TAXE_FONCIERE'
+  | 'LOYER' | 'ACOMPTE' | 'MENSUALITE_BANCAIRE' | 'CHARGES_COPRO' | 'FRAIS_AGENCE' | 'TRAVAUX' | 'TAXE_FONCIERE'
   | 'ASSURANCE_PNO' | 'FRAIS_GESTION' | 'AUTRE_ENTREE' | 'AUTRE_SORTIE'
 
 export type Direction = 'ENTREE' | 'SORTIE'
@@ -64,11 +64,9 @@ export type CashflowPoint = { date: string; value: number }
 
 export type CashflowSummary = {
   total: number
-  initialOutlay: number
-  percent: number | null
   series: CashflowPoint[]
 }
 
 export type Dashboard = CashflowSummary & {
-  properties: { id: number; name: string; city: string; total: number; percent: number | null }[]
+  properties: { id: number; name: string; city: string; total: number }[]
 }

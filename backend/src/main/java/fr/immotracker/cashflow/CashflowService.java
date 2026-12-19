@@ -1,7 +1,5 @@
 package fr.immotracker.cashflow;
 
-import fr.immotracker.loan.LoanCalculator;
-import fr.immotracker.property.Loan;
 import fr.immotracker.property.Property;
 import fr.immotracker.property.PropertyRepository;
 import fr.immotracker.property.PropertyService;
@@ -29,47 +27,32 @@ public class CashflowService {
     }
 
     public CashflowSummary forProperty(long id) {
-        Property p = propertyService.find(id);
-        return CashflowSummary.of(seriesOf(p), p.initialOutlay());
+        propertyService.find(id);
+        return CashflowSummary.of(seriesOf(id));
     }
 
     public DashboardDto dashboard() {
-        List<Property> all = propertyRepository.findAllByOrderByNameAsc();
         List<List<CashflowPoint>> seriesList = new ArrayList<>();
         List<DashboardDto.PropertySummary> summaries = new ArrayList<>();
-        long outlay = 0;
-        for (Property p : all) {
-            CashflowSummary s = CashflowSummary.of(seriesOf(p), p.initialOutlay());
+        for (Property p : propertyRepository.findAllByOrderByNameAsc()) {
+            CashflowSummary s = CashflowSummary.of(seriesOf(p.getId()));
             seriesList.add(s.series());
-            summaries.add(new DashboardDto.PropertySummary(p.getId(), p.getName(), p.getCity(), s.total(), s.percent()));
-            outlay += s.initialOutlay();
+            summaries.add(new DashboardDto.PropertySummary(p.getId(), p.getName(), p.getCity(), s.total()));
         }
-        CashflowSummary global = CashflowSummary.of(merge(seriesList), outlay);
-        return new DashboardDto(global.total(), outlay, global.percent(), global.series(), summaries);
+        CashflowSummary global = CashflowSummary.of(merge(seriesList));
+        return new DashboardDto(global.total(), global.series(), summaries);
     }
 
-    private List<CashflowPoint> seriesOf(Property p) {
-        return series(p, transactions.findByPropertyIdOrderByDateDescIdDesc(p.getId()), LocalDate.now());
+    private List<CashflowPoint> seriesOf(long propertyId) {
+        return series(transactions.findByPropertyIdOrderByDateDescIdDesc(propertyId), LocalDate.now());
     }
 
     /**
-     * Cash-flow cumulé d'un bien : un point à chaque date où la valeur change (jusqu'à today inclus),
-     * plus un point final à today. Vide si le bien est acheté après today.
+     * Cash-flow cumulé, uniquement à partir des transactions (les infos du bien n'entrent pas dans le calcul) :
+     * un point à chaque date de transaction jusqu'à today inclus, plus un point final à today. Vide sans transaction.
      */
-    static List<CashflowPoint> series(Property p, List<Transaction> txs, LocalDate today) {
-        if (p.getPurchaseDate().isAfter(today)) {
-            return List.of();
-        }
+    static List<CashflowPoint> series(List<Transaction> txs, LocalDate today) {
         TreeMap<LocalDate, Long> deltas = new TreeMap<>();
-        deltas.merge(p.getPurchaseDate(), -p.initialOutlay(), Long::sum);
-        Loan loan = p.getLoan();
-        if (loan != null) {
-            long installment = loan.monthlyPayment() + loan.getMonthlyInsurance();
-            for (LocalDate d : LoanCalculator.dueDates(loan.getFirstPaymentDate(), loan.getDurationMonths())) {
-                if (d.isAfter(today)) break;
-                deltas.merge(d, -installment, Long::sum);
-            }
-        }
         for (Transaction t : txs) {
             if (!t.getDate().isAfter(today)) {
                 deltas.merge(t.getDate(), t.signedAmount(), Long::sum);
@@ -81,7 +64,7 @@ public class CashflowService {
             cumul += e.getValue();
             out.add(new CashflowPoint(e.getKey(), cumul));
         }
-        if (!out.getLast().date().equals(today)) {
+        if (!out.isEmpty() && !out.getLast().date().equals(today)) {
             out.add(new CashflowPoint(today, cumul));
         }
         return out;

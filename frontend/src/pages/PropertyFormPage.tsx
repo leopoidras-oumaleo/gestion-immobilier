@@ -137,6 +137,8 @@ export function PropertyFormPage() {
         <Field label="Année de construction" inputMode="numeric" {...bind('constructionYear')} />
       </Section>
 
+      <p className="text-sm text-muted">Ces informations sont là pour mémoire : seule la saisie des transactions compte dans la rentabilité.</p>
+
       <Section title="Achat">
         <Field label="Date d'achat *" type="date" {...bind('purchaseDate')} />
         <Field label="Prix d'achat (€) *" inputMode="decimal" {...bind('purchasePrice')} />

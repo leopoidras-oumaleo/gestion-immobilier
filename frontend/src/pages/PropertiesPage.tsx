@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Home, Plus } from 'lucide-react'
 import { api } from '../lib/api'
 import type { Dashboard } from '../lib/types'
-import { formatPercent, formatSigned } from '../lib/format'
+import { formatSigned } from '../lib/format'
 import { cn } from '../lib/cn'
 import { Card } from '../components/ui/Card'
 
@@ -28,7 +28,6 @@ export function PropertiesPage() {
               <p className="font-medium">{p.name}</p>
               <p className="text-sm text-muted">{p.city}</p>
               <p className={cn('mt-4 text-xl font-semibold tabular-nums', p.total >= 0 ? 'text-gain' : 'text-loss')}>{formatSigned(p.total)}</p>
-              <p className="text-xs text-muted tabular-nums">{formatPercent(p.percent)} de l'apport</p>
             </Card>
           </Link>
         ))}
