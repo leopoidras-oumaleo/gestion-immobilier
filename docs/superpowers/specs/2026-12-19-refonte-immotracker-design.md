@@ -89,7 +89,7 @@ L'utilisateur a choisi **A**.
 
 - Les transactions datées après aujourd'hui ne comptent pas encore.
 - Global = somme des biens.
-- Le graphe a un point à chaque date de transaction (courbe en escalier) jusqu'à aujourd'hui.
+- Le graphe a un point à chaque date de transaction (trait droit entre deux valeurs) jusqu'à aujourd'hui.
 - Sélecteur de période (1M, 6M, 1A, 5A, Tout) : zoome le graphe ; le gros chiffre reste le cumul total, et en dessous s'affiche la variation sur la période.
 - Pas de pourcentage (il dépendrait des infos du bien).
 - Catégories proposées à la saisie : Loyer, Acompte, Taxe foncière, Travaux, Frais d'agence, Mensualité bancaire. Les mensualités de prêt se saisissent donc en transaction.

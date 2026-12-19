@@ -17,7 +17,7 @@ function ChartTooltip({ active, payload }: { active?: boolean; payload?: { paylo
   )
 }
 
-/** Courbe en escalier du cash-flow cumulé, verte si la dernière valeur est ≥ 0, rouge sinon. */
+/** Courbe du cash-flow cumulé (trait droit entre deux valeurs), verte si la dernière valeur est ≥ 0, rouge sinon. */
 export function CashflowChart({ points, height = 240 }: { points: CashflowPoint[]; height?: number }) {
   const gradientId = useId()
   if (points.length === 0) {
@@ -40,7 +40,7 @@ export function CashflowChart({ points, height = 240 }: { points: CashflowPoint[
           <YAxis hide domain={[(min: number) => min - 1, (max: number) => max + 1]} />
           <ReferenceLine y={0} stroke="var(--color-line)" strokeDasharray="3 4" />
           <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'var(--color-muted)', strokeWidth: 1 }} />
-          <Area type="stepAfter" dataKey="value" baseValue="dataMin" stroke={color} strokeWidth={2} fill={`url(#${gradientId})`}
+          <Area type="linear" dataKey="value" baseValue="dataMin" stroke={color} strokeWidth={2} fill={`url(#${gradientId})`}
                 isAnimationActive animationDuration={500} activeDot={{ r: 4, stroke: 'var(--color-card)', strokeWidth: 2 }} />
         </AreaChart>
       </ResponsiveContainer>
