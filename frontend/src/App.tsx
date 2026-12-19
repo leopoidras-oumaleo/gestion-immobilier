@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api } from './lib/api'
 import { AppLayout } from './components/AppLayout'
 import { LoginPage } from './pages/LoginPage'
+import { DashboardPage } from './pages/DashboardPage'
 
 function RequireAuth() {
   const me = useQuery({ queryKey: ['me'], queryFn: () => api.get<{ username: string }>('/api/auth/me'), retry: false })
@@ -18,7 +19,7 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route element={<RequireAuth />}>
           <Route element={<AppLayout />}>
-            <Route index element={<p className="text-muted">Accueil</p>} />
+            <Route index element={<DashboardPage />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
