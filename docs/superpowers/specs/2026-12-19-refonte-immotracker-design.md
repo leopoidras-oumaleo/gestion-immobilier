@@ -1,6 +1,6 @@
 # Refonte ImmoTracker — Design
 
-Date : 19/12/2026 · Statut : en attente de validation
+Date : 19/12/2026 · Statut : en attente de validation (décisions : front A, loyers saisis à la main, revente en v2)
 
 ## 1. Intention
 
@@ -21,6 +21,8 @@ On **repart de zéro** (réécriture complète du dépôt actuel), même objecti
 - Déclaration fiscale, calcul d'impôts.
 - Import bancaire automatique.
 - Multi-utilisateurs / partage.
+- Transactions récurrentes automatiques (loyers, copro) : saisie manuelle, car le loyer varie.
+- Revente d'un bien (prévu en v2).
 - Application mobile native (le site doit juste être lisible sur téléphone).
 
 **Anti-objectifs** (échec même si ça « marche »)
@@ -106,6 +108,7 @@ L'utilisateur a choisi **A**.
 - Un seul utilisateur. Protection par un login simple (identifiant + mot de passe configurés côté serveur, Spring Security, session). Pas d'inscription.
 - Pas de reprise des données de l'ancienne app : base neuve.
 - Lancement local via `docker compose` (PostgreSQL + back + front). Hébergement en ligne hors périmètre v1.
+- Bouton « Dupliquer » sur une transaction (reprend catégorie, montant, libellé, date +1 mois, modifiable) pour accélérer la saisie mensuelle des loyers.
 - Montants stockés en centimes (entiers) pour éviter les erreurs d'arrondi.
 - Suppression d'un bien = supprime ses transactions, prêt et équipements (avec confirmation).
 
