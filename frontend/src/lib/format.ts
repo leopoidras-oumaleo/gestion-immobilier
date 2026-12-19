@@ -19,3 +19,16 @@ export function formatPercent(value: number): string {
 export function formatDate(iso: string): string {
   return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
 }
+
+/** "1 234,56" / "650.5 €" → centimes ; null si vide ou illisible. */
+export function parseEuros(input: string): number | null {
+  const s = input.replace(/[\s\u202f\u00a0€]/g, '').replace(',', '.')
+  if (s === '' || !/^-?\d+(\.\d{0,2})?$/.test(s)) return null
+  return Math.round(Number(s) * 100)
+}
+
+/** Centimes → texte modifiable ("1234,56", "1000"). */
+export function centsToInput(cents: number | null | undefined): string {
+  if (cents == null) return ''
+  return (cents / 100).toString().replace('.', ',')
+}

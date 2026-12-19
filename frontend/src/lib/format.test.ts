@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatEuros, formatSigned } from './format'
+import { formatEuros, formatSigned, parseEuros, centsToInput } from './format'
 
 const plain = (s: string) => s.replace(/\s/g, ' ')
 
@@ -24,5 +24,31 @@ describe('formatSigned', () => {
   })
   it('laisse zéro sans signe', () => {
     expect(plain(formatSigned(0))).toBe('0,00 €')
+  })
+})
+
+describe('parseEuros', () => {
+  it('lit un montant français avec espaces et virgule', () => {
+    expect(parseEuros('1 234,56')).toBe(123456)
+  })
+  it('accepte le point décimal et le symbole €', () => {
+    expect(parseEuros('650.5 €')).toBe(65050)
+  })
+  it('accepte une espace insécable', () => {
+    expect(parseEuros('1\u202f000')).toBe(100000)
+  })
+  it('renvoie null pour du texte', () => {
+    expect(parseEuros('abc')).toBeNull()
+  })
+  it('renvoie null pour une chaîne vide', () => {
+    expect(parseEuros('  ')).toBeNull()
+  })
+})
+
+describe('centsToInput', () => {
+  it('reformate des centimes pour un champ de saisie', () => {
+    expect(centsToInput(123456)).toBe('1234,56')
+    expect(centsToInput(100000)).toBe('1000')
+    expect(centsToInput(null)).toBe('')
   })
 })
