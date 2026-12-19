@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatEuros, formatSigned, parseEuros, centsToInput } from './format'
+import { formatEuros, formatSigned, parseEuros, centsToInput, formatMonth, monthToDate } from './format'
 
 const plain = (s: string) => s.replace(/\s/g, ' ')
 
@@ -53,3 +53,15 @@ describe('centsToInput', () => {
   })
 })
 
+
+describe('formatMonth', () => {
+  it('affiche le mois et l\'année sans le jour', () => {
+    expect(formatMonth('2026-12-05')).toBe('décembre 2026')
+  })
+})
+
+describe('monthToDate', () => {
+  it('ramène un mois saisi au 1er du mois', () => {
+    expect(monthToDate('2026-03')).toBe('2026-03-01')
+  })
+})

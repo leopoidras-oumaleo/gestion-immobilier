@@ -23,12 +23,9 @@ public class TransactionController {
     }
 
     @GetMapping("/properties/{pid}/transactions")
-    public List<TransactionDto> list(@PathVariable long pid, @RequestParam(required = false) Category category) {
+    public List<TransactionDto> list(@PathVariable long pid) {
         properties.find(pid);
-        var list = category == null
-                ? repository.findByPropertyIdOrderByDateDescIdDesc(pid)
-                : repository.findByPropertyIdAndCategoryOrderByDateDescIdDesc(pid, category);
-        return list.stream().map(TransactionDto::of).toList();
+        return repository.findByPropertyIdOrderByDateDescIdDesc(pid).stream().map(TransactionDto::of).toList();
     }
 
     @PostMapping("/properties/{pid}/transactions")
@@ -52,18 +49,6 @@ public class TransactionController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable long id) {
         repository.delete(find(id));
-    }
-
-    /** Copie la transaction un mois plus tard (saisie rapide du loyer suivant). */
-    @PostMapping("/transactions/{id}/duplicate")
-    @ResponseStatus(HttpStatus.CREATED)
-    public TransactionDto duplicate(@PathVariable long id) {
-        Transaction src = find(id);
-        Transaction copy = new Transaction();
-        copy.setPropertyId(src.getPropertyId());
-        TransactionDto.of(src).applyTo(copy);
-        copy.setDate(src.getDate().plusMonths(1));
-        return TransactionDto.of(repository.save(copy));
     }
 
     private Transaction find(long id) {

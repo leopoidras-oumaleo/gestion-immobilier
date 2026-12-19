@@ -92,7 +92,8 @@ L'utilisateur a choisi **A**.
 - Le graphe a un point à chaque date de transaction (courbe en escalier) jusqu'à aujourd'hui.
 - Sélecteur de période (1M, 6M, 1A, 5A, Tout) : zoome le graphe ; le gros chiffre reste le cumul total, et en dessous s'affiche la variation sur la période.
 - Pas de pourcentage (il dépendrait des infos du bien).
-- Catégories proposées à la saisie : Loyer, Acompte, Taxe foncière, Travaux, Frais d'agence, Mensualité bancaire. Les mensualités de prêt se saisissent donc en transaction (bouton « Dupliquer » pour le mois suivant).
+- Catégories proposées à la saisie : Loyer, Acompte, Taxe foncière, Travaux, Frais d'agence, Mensualité bancaire. Les mensualités de prêt se saisissent donc en transaction.
+- Une transaction se date au mois (mois + année, sans jour) ; la liste se trie par date ou par montant (croissant ou décroissant).
 
 ## 7. Ce qui est décidé sur le « comment »
 

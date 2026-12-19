@@ -29,30 +29,15 @@ class TransactionControllerTest extends ApiTest {
     }
 
     @Test
-    void createThenListFilteredByCategory() throws Exception {
+    void createThenListNewestFirst() throws Exception {
         mvc.perform(postJson(url(), tx("2026-01-05", 65_000, "ENTREE", "LOYER")))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.propertyId").value(propertyId));
         mvc.perform(postJson(url(), tx("2026-01-10", 12_000, "SORTIE", "CHARGES_COPRO"))).andExpect(status().isCreated());
 
-        mvc.perform(get(url()).param("category", "LOYER"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$", hasSize(1)))
-                .andExpect(jsonPath("$[0].amount").value(65_000));
         mvc.perform(get(url()))
                 .andExpect(jsonPath("$", hasSize(2)))
                 .andExpect(jsonPath("$[0].date").value("2026-01-10"));
-    }
-
-    @Test
-    void duplicateCopiesWithDatePlusOneMonth() throws Exception {
-        long id = idOf(mvc.perform(postJson(url(), tx("2026-01-31", 65_000, "ENTREE", "LOYER")))
-                .andReturn().getResponse().getContentAsString());
-        mvc.perform(postJson("/api/transactions/" + id + "/duplicate", ""))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.date").value("2026-02-28"))
-                .andExpect(jsonPath("$.amount").value(65_000))
-                .andExpect(jsonPath("$.category").value("LOYER"));
     }
 
     @Test

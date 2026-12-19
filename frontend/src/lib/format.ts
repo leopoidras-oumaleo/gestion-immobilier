@@ -27,3 +27,11 @@ export function centsToInput(cents: number | null | undefined): string {
   if (cents == null) return ''
   return (cents / 100).toString().replace('.', ',')
 }
+
+/** "2026-12-05" → "décembre 2026" */
+export function formatMonth(iso: string): string {
+  return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+}
+
+/** Valeur d'un <input type="month"> ("2026-03") → date du 1er du mois ("2026-03-01"). */
+export const monthToDate = (month: string) => `${month}-01`
