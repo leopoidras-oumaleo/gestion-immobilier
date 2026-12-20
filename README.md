@@ -1,69 +1,54 @@
-# 🏠 Gestion Immobilier - Real Estate Rental Management
+# ImmoTracker
 
-A full-stack application for managing real estate rentals, built with a Spring Boot backend and a React frontend.
+Suivez vos appartements comme un portefeuille d'actions : un graphe de cash-flow cumulé
+(tout ce qui rentre moins tout ce qui sort, mensualités de prêt comprises), et pour chaque
+bien ses infos, son prêt, ses transactions et l'historique des équipements remplacés.
 
-## 🚀 Getting Started
+- Backend : Java 25, Spring Boot 4.1, PostgreSQL, Liquibase
+- Frontend : React, TypeScript, Vite, Tailwind CSS, Recharts
 
-### Prerequisites
+## Lancer l'application (Docker)
 
-- **Java 21+**
-- **Maven 3.6+**
-- **PostgreSQL 13+** (with pgAdmin4)
-w
-### 1. Database Setup (PostgreSQL / pgAdmin4)
+Prérequis : Docker Desktop.
 
-1. Open **pgAdmin4**
-2. Create a new database: `gestion_immobilier`
-3. Default credentials: `postgres` / `changeme`
-4. Host: `localhost:5432`
+1. Copiez `.env.example` en `.env` et choisissez votre identifiant et mot de passe.
+2. Lancez :
+   ```bash
+   docker compose up --build
+   ```
+3. Ouvrez http://localhost:3000 et connectez-vous.
 
-### 2. Run the Backend
+Les données sont gardées dans le volume Docker `db-data` (elles survivent à un redémarrage).
 
-```bash
-cd backend
+## Développer
 
-# Download dependencies and run
-mvn spring-boot:run
-
-# OR build and run JAR
-mvn clean package -DskipTests
-java -jar target/backend-0.0.1-SNAPSHOT.jar
-```
-
-The API will be available at: **http://localhost:8080**
-
-### 3. Frontend (React)
-
-The frontend will be set up separately in the `frontend/` directory.
+Prérequis : Java 25, Node 22, Docker (pour la base et les tests).
 
 ```bash
-cd frontend
-npm install
-npm start
+# 1. La base de données seule
+docker compose up -d db
+
+# 2. Le backend (http://localhost:8080) — identifiants par défaut admin / changeme
+cd backend && ./mvnw spring-boot:run
+
+# 3. Le frontend (http://localhost:5173), qui relaie /api vers le backend
+cd frontend && npm install && npm run dev
 ```
 
-Frontend will be available at: **http://localhost:3000**
+## Tests
 
-## 🔐 API Security
-
-JWT-based authentication is configured. Update the secret in `application.properties` before going to production:
-
-```properties
-app.jwt.secret=YourStrongSecretKeyHere
+```bash
+cd backend && ./mvnw test      # API + calculs (PostgreSQL lancé par Testcontainers)
+cd frontend && npm test        # formats et périodes du graphe
 ```
 
-## 📦 Tech Stack
+## Règles de calcul
 
-| Layer      | Technology          |
-|------------|---------------------|
-| Backend    | Spring Boot 3.3     |
-| Language   | Java 21             |
-| Database   | PostgreSQL (pgAdmin4) |
-| Security   | Spring Security + JWT |
-| Build      | Maven               |
-| Frontend   | React (coming soon) |
-| CI/CD      | Jenkins             |
+- Le cash-flow cumulé ne dépend **que des transactions** : entrées − sorties, à leur date. Les transactions futures ne comptent pas encore.
+- Les infos du bien (prix, frais, prêt, taxe foncière) sont là pour mémoire : un bien qu'on vient de créer est à 0 €.
+- Catégories de transaction : Loyer, Acompte, Taxe foncière, Travaux, Frais d'agence, Mensualité bancaire.
 
-## 📝 License
+## Conception
 
-MIT
+- Design : `docs/superpowers/specs/2026-12-19-refonte-immotracker-design.md`
+- Plan : `docs/superpowers/plans/2026-12-19-refonte-immotracker.md`

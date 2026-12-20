@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: immotracker
+      POSTGRES_USER: ${DB_USER:-immotracker}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-immotracker}
+    ports:
+      - "127.0.0.1:5432:5432" # accessible uniquement depuis cette machine
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-immotracker} -d immotracker"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/immotracker
+      DB_USER: ${DB_USER:-immotracker}
+      DB_PASSWORD: ${DB_PASSWORD:-immotracker}
+      APP_USERNAME: ${APP_USERNAME:-admin}
+      APP_PASSWORD: ${APP_PASSWORD:-changeme}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
